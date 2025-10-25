@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Delete Plant{% endblock %}
+
+{% block content %}
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card shadow-sm p-4 w-50 text-center">
+    <h2 class="mb-3">Are you sure you want to delete "{{ plant.name }}"?</h2>
+    <p class="text-muted">This action cannot be undone.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+      <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

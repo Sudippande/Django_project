@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>Add Address</title>
+
+{% block content %}
+<div class="container my-5">
+    <h2>Add New Address</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="full_name" placeholder="Full Name" class="form-control my-2" required>
+        <input type="email" name="email" placeholder="Email" class="form-control my-2" required>
+        <input type="text" name="address_line" placeholder="Address" class="form-control my-2" required>
+        <input type="text" name="city" placeholder="City" class="form-control my-2" required>
+        <input type="text" name="zipcode" placeholder="ZIP Code" class="form-control my-2" required>
+        <input type="text" name="phone_number" placeholder="Phone Number (optional)" class="form-control my-2">
+        <div class="form-check my-2">
+            <input type="checkbox" name="default" class="form-check-input" id="defaultCheck">
+            <label class="form-check-label" for="defaultCheck">Set as default</label>
+        </div>
+        <button type="submit" class="btn btn-success mt-2">Add Address</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}🌱 Botbiruwa Admin Dashboard{% endblock %}</title>
+
+{% block content %}
+<div class="d-flex">
+  <!-- Sidebar -->
+  <div class="sidebar d-flex flex-column p-3 bg-dark text-white" style="min-height:100vh; width:250px;">
+    <a href="#" class="text-white fs-4 fw-bold mb-4">🌱 Botbiruwa Admin</a>
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li><a href="{% url 'admin_dashboard' %}" class="nav-link active text-white"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+      <li><a href="#users" class="nav-link text-white"><i class="bi bi-people-fill me-2"></i>Users</a></li>
+      <li><a href="#plants" class="nav-link text-white"><i class="bi bi-flower1 me-2"></i>Plants</a></li>
+      <li><a href="#orders" class="nav-link text-white"><i class="bi bi-bag-check-fill me-2"></i>Orders</a></li>
+      <li><a href="#analytics" class="nav-link text-white"><i class="bi bi-bar-chart-fill me-2"></i>Analytics</a></li>
+      <li><a href="{% url 'logout' %}" class="nav-link text-white"><i class="bi bi-box-arrow-left me-2"></i>Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content flex-grow-1 p-4">
+    <div class="dashboard-header mb-4">
+      <h2>Admin Dashboard</h2>
+      <span class="text-muted">Welcome, {{ request.user.username }}!</span>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-4 mb-4">
+      <div class="col-md-3">
+        <div class="dashboard-card card-sales p-3 shadow rounded bg-light text-center">
+          <i class="bi bi-flower1 fs-1 text-success"></i>
+          <h5>Total Plants Sold</h5>
+          <p class="fs-4 fw-bold">{{ total_plants_sold }}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="dashboard-card card-users p-3 shadow rounded bg-light text-center">
+          <i class="bi bi-people-fill fs-1 text-primary"></i>
+          <h5>Registered Users</h5>
+          <p class="fs-4 fw-bold">{{ total_users }}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="dashboard-card card-orders p-3 shadow rounded bg-light text-center">
+          <i class="bi bi-bag-check-fill fs-1 text-warning"></i>
+          <h5>Total Orders</h5>
+          <p class="fs-4 fw-bold">{{ total_orders }}</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="dashboard-card card-revenue p-3 shadow rounded bg-light text-center">
+          <i class="bi bi-currency-dollar fs-1 text-danger"></i>
+          <h5>Total Revenue</h5>
+          <p class="fs-4 fw-bold">${{ total_revenue }}</p>
+        </div>
+      </div>
+    </div>
+  <!-- Add New Plant button -->
+<a href="{% url 'plant_create' %}" class="btn btn-sm btn-success mb-3">Add New Plant</a>
+
+<!-- Users Table -->
+<div class="mb-5" id="users">
+  <h4 class="mb-3 text-success">Registered Users</h4>
+  <div class="table-wrapper">
+    <table class="table table-hover">
+      <thead class="table-success">
+        <tr><th>#</th><th>Username</th><th>Email</th><th>Joined</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.date_joined|date:"Y-m-d" }}</td>
+            <td>
+              <a href="{% url 'delete_user' user.id %}" 
+                 onclick="return confirm('Are you sure you want to delete this user?')">
+                 Delete
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center">No users found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Plants Table -->
+<div class="mb-5" id="plants">
+  <h4 class="mb-3 text-success">All Plants</h4>
+  <div class="table-wrapper">
+    <table class="table table-hover">
+      <thead class="table-success">
+        <tr><th>#</th><th>Name</th><th>Category</th><th>Price</th><th>Sold</th><th>Added On</th><th>Action</th></tr>
+      </thead>
+      <tbody>
+        {% for plant in plants %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ plant.name }}</td>
+            <td>{{ plant.category }}</td>
+            <td>${{ plant.price }}</td>
+            <td>{{ plant.sold }}</td>
+            <td>{{ plant.created_at|date:"Y-m-d" }}</td>
+            <td>
+              <a href="{% url 'plant_update' plant.id %}" class="btn btn-sm btn-warning">Edit</a>
+              <a href="{% url 'plant_delete' plant.id %}" class="btn btn-sm btn-danger"
+                 onclick="return confirm('Are you sure you want to delete this plant?')">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="text-center">No plants found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Orders Table -->
+<div class="mb-5" id="orders">
+  <h4 class="mb-3 text-success">Recent Orders</h4>
+  <div class="table-wrapper">
+    <table class="table table-hover">
+      <thead class="table-success">
+        <tr><th>#</th><th>User</th><th>Total Price</th><th>Status</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ order.user.username }}</td>
+            <td>${{ order.total_amount }}</td>
+            <td><span class="badge bg-info">Pending</span></td>
+            <td>{{ order.date_ordered|date:"Y-m-d" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+    <!-- Analytics Section -->
+    <div class="mb-5" id="analytics">
+      <h4 class="mb-3 text-success">Analytics (Charts Placeholder)</h4>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="dashboard-card bg-light p-3 shadow rounded" style="height:250px;">
+            Sales Trend Chart Placeholder
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="dashboard-card bg-light p-3 shadow rounded" style="height:250px;">
+            Top Selling Plants Chart Placeholder
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="{% static 'js/main.js' %}"></script>
+{% endblock %}

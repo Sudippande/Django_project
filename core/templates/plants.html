@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}🌱 Botbiruwa - Shop Plants{% endblock %}</title>
+
+{% block content %}
+
+
+
+
+<!-- Filter Section -->
+<section class="container filter-section">
+  <div class="row g-3 align-items-center">
+    <div class="col-md-4">
+      <label for="category" class="form-label">Category</label>
+      <select id="category" class="form-select">
+        <option>All Plants</option>
+        <option>Indoor</option>
+        <option>Outdoor</option>
+        <option>Succulents</option>
+        <option>Flowering</option>
+      </select>
+    </div>
+    <div class="col-md-4">
+      <label for="priceRange" class="form-label">Price Range</label>
+      <select id="priceRange" class="form-select">
+        <option>All</option>
+        <option>$0 - $15</option>
+        <option>$16 - $30</option>
+        <option>$31 - $50</option>
+      </select>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button class="btn btn-custom w-100">Filter Plants</button>
+    </div>
+  </div>
+</section>
+
+<!-- Plants Grid -->
+<section class="container">
+  <h2 class="section-title">🌱 Our Plants Collection</h2>
+  <div class="row g-4 text-center">
+    {% for plant in plants %}
+<div class="col-md-3">
+  <div class="card plant-card shadow-sm">
+    <div class="position-relative">
+      {% if plant.discount_price %}
+        <span class="badge discount-badge">{{ plant.discount }}% OFF</span>
+      {% endif %}
+      <img src="{{ plant.image.url }}" alt="{{ plant.name }}" class="card-img-top">
+    </div>
+    <div class="card-body text-center">
+      <h5 class="fw-bold">{{ plant.name }}</h5>
+      <p class="mb-1">
+        {% if plant.discount_price %}
+          <span class="text-muted text-decoration-line-through">${{ plant.price }}</span>
+          <span class="text-success fw-bold">${{ plant.discount_price }}</span>
+        {% else %}
+          <span class="text-success fw-bold">${{ plant.price }}</span>
+        {% endif %}
+      </p>
+      <a href="{% url 'product' plant.id %}" class="btn btn-buy">Buy Now</a>
+      <a href="{% url 'cart' %}" class="btn btn-cart ms-2">Add to Cart</a>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+  </div>
+</section>
+
+
+
+ <script src="{% static 'js/main.js' %}"></script>
+
+{% endblock %}
+{% include "footer.html" %}

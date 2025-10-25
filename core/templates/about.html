@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}About Us - 🌱 Botbiruwa{% endblock %}</title>
+
+{% block content %}
+
+<!-- About Header -->
+<section class="about-header">
+  <div class="container text-center">
+    <h1>About Plantify</h1>
+    <p>Bringing greenery to your doorstep, one plant at a time 🌱</p>
+    <a href="plants.html" class="btn btn-custom mt-3">Shop Plants</a>
+  </div>
+</section>
+
+<!-- Our Story + Counters -->
+<section class="about-section py-5" style="background: #e6f4ea;">
+  <div class="container text-center">
+    <h2 class="section-title mb-4">Our Story</h2>
+    <p class="mb-5">Plantify is an online marketplace connecting plant lovers, sellers, and home gardeners. 
+      We aim to make quality plants accessible for everyone. From beginners to expert gardeners, 
+      we provide a curated selection of plants, expert guidance, and fast delivery right to your doorstep.</p>
+
+   
+<!-- Mission / Vision / Values -->
+<div class="mission-container">
+  <div class="mission-card">
+    <i class="bi bi-emoji-smile"></i>
+    <h5>Our Mission</h5>
+    <p>Promote a green lifestyle and connect plant lovers worldwide with a joyful gardening experience.</p>
+  </div>
+  <div class="mission-card">
+    <i class="bi bi-eye-fill"></i>
+    <h5>Our Vision</h5>
+    <p>Make plants a part of every home, bringing wellness, calm, and freshness to all living spaces.</p>
+  </div>
+  <div class="mission-card">
+    <i class="bi bi-heart-fill"></i>
+    <h5>Our Values</h5>
+    <p>We believe in quality, sustainability, customer happiness, and nurturing community growth.</p>
+  </div>
+</div>
+
+
+    <!-- Meet Our Team -->
+    
+   <div class="row justify-content-center">
+  <div class="col-sm-6 col-md-4 col-lg-3">
+    <div class="team-card text-center">
+      <img src="{% static 'images/myself.jpg' %}" alt="Operations" class="img-fluid rounded-circle mb-2">
+      <h5>Sudip Bahadur Pande</h5>
+      <p>Build this complete by Myself</p>
+      <div class="d-flex justify-content-center gap-2 mt-2">
+        <a href="#" class="text-success"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="text-success"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="text-success"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Customer Reviews Carousel -->
+    <h2 class="section-title mt-5">What Our Customers Say</h2>
+    <div class="reviews-carousel mt-4 d-flex gap-4 overflow-auto">
+      <div class="review-card p-4" style="min-width: 300px;">
+        <p>"Plantify made my home garden thrive! Fast delivery and healthy plants."</p>
+        <h6 class="mt-3">- Emily R.</h6>
+      </div>
+      <div class="review-card p-4" style="min-width: 300px;">
+        <p>"Excellent service and affordable plants. I love my new Fiddle Leaf Fig!"</p>
+        <h6 class="mt-3">- Michael T.</h6>
+      </div>
+      <div class="review-card p-4" style="min-width: 300px;">
+        <p>"I recommend Plantify to all plant lovers. Great variety and helpful team."</p>
+        <h6 class="mt-3">- Priya S.</h6>
+      </div>
+    </div>
+
+    <!-- CTA / Newsletter -->
+    <div class="mt-5 text-center">
+      <h3>Join our Green Community!</h3>
+      <p>Get updates, tips, and exclusive discounts directly in your inbox.</p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <input type="email" class="form-control w-25" placeholder="Your email">
+        <button class="btn btn-custom">Subscribe</button>
+      </div>
+    </div>
+  </div>
+</section>
+ <script src="{% static 'js/main.js' %}"></script>
+
+{% endblock %}
+{% include "footer.html" %}
+
+

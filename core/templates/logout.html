@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}🌱 Botbiruwa - Logout{% endblock %}</title>
+
+{% block content %}
+
+
+
+<div class="logout-box">
+  <h2>You've Been Logged Out</h2>
+  <p>Thank you for visiting Plantify! You will be redirected to the login page shortly.</p>
+  <a href="login.html" class="btn btn-custom">Go to Login Now</a>
+</div>
+<script src="{% static 'js/main.js' %}"></script>
+{% endblock %}
+{% include "footer.html" %}
+

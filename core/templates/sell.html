@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}Sell Your Plants - 🌱 Botbiruwa Seller Portal{% endblock %}</title>
+
+{% block content %}
+
+
+<!-- Sell Section -->
+<section class="container my-5">
+  <h2 class="section-title">Seller Portal - List Your Plant</h2>
+  <div class="seller-form mx-auto" style="max-width:700px;">
+    <form action="#" method="POST" enctype="multipart/form-data">
+      <!-- Seller Info -->
+      <div class="seller-info">
+        <h5 class="mb-3 text-success">Your Information</h5>
+        <div class="mb-3">
+          <label for="sellerName" class="form-label">Full Name</label>
+          <input type="text" class="form-control" id="sellerName" placeholder="Enter your full name" required>
+        </div>
+        <div class="mb-3">
+          <label for="contactNumber" class="form-label">Contact Number</label>
+          <input type="tel" class="form-control" id="contactNumber" placeholder="Enter your contact number" required>
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Address</label>
+          <textarea class="form-control" id="address" rows="2" placeholder="Enter your address" required></textarea>
+        </div>
+      </div>
+
+      <!-- Plant Info -->
+      <div class="plant-info">
+        <h5 class="mb-3 text-success">Plant Details</h5>
+        <div class="mb-3">
+          <label for="plantName" class="form-label">Plant Name</label>
+          <input type="text" class="form-control" id="plantName" placeholder="Enter plant name" required>
+        </div>
+        <div class="mb-3">
+          <label for="plantQuantity" class="form-label">Quantity</label>
+          <input type="number" class="form-control" id="plantQuantity" placeholder="How many plants are you selling?" required min="1">
+        </div>
+        <div class="mb-3">
+          <label for="plantPrice" class="form-label">Selling Price ($)</label>
+          <input type="number" class="form-control" id="plantPrice" placeholder="Enter price per plant" required>
+        </div>
+        <div class="mb-3">
+          <label for="plantDescription" class="form-label">Plant Description</label>
+          <textarea class="form-control" id="plantDescription" rows="3" placeholder="Write about your plant" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="plantMedia" class="form-label">Upload Photo/Video</label>
+          <input type="file" class="form-control" id="plantMedia" accept="image/*,video/*" required>
+          <p class="note">Supported formats: JPG, PNG, MP4. Max size: 10MB.</p>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-custom">Submit Plant</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+
+ <script src="{% static 'js/main.js' %}"></script>
+ {% endblock %}
+{% include "footer.html" %}
+

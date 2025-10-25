@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>My Wishlist</title>
+
+{% block content %}
+<div class="container my-5">
+    <h2>My Wishlist</h2>
+    {% if wishlist_items %}
+    <div class="row g-4">
+        {% for item in wishlist_items %}
+        <div class="col-md-3">
+            <div class="card">
+                <img src="{{ item.plant.image.url }}" class="card-img-top" alt="{{ item.plant.name }}">
+                <div class="card-body text-center">
+                    <h5>{{ item.plant.name }}</h5>
+                    <p class="text-success fw-bold">${{ item.plant.discount_price|default:item.plant.price }}</p>
+                    <a href="{% url 'toggle_wishlist' item.plant.id %}" class="btn btn-outline-danger btn-sm">Remove</a>
+                    <a href="{% url 'product' plant.id %}" class="btn btn-success btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p>You have no items in your wishlist.</p>
+    {% endif %}
+</div>
+{% endblock %}
